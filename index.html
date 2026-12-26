@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>短期集中 筆記試験対策</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon-48.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="短期集中">
+<meta name="theme-color" content="#1e3c8c">
+<style>
+body{margin:0;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:#f4f6fb;color:#222;line-height:1.7}
+.wrap{max-width:560px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:20px;margin:8px 0 4px}
+.card{background:#fff;border:1px solid #d9deea;border-radius:12px;padding:14px 16px;margin:14px 0}
+.card h2{font-size:16px;margin:0 0 6px}
+ol{margin:6px 0 0;padding-left:22px}
+.btn{display:block;text-align:center;background:#1e3c8c;color:#fff;text-decoration:none;font-weight:700;border-radius:10px;padding:14px;margin:16px 0}
+.note{font-size:13px;color:#555}
+#go{display:none;text-align:center;padding:60px 16px;font-size:18px}
+</style>
+</head>
+<body>
+<div id="go">開いています…</div>
+<div class="wrap" id="guide">
+<h1>ホーム画面にアイコンを作る</h1>
+<p class="note">スマホのホーム画面に「短期集中」のアイコンを置くと、タップするだけで筆記試験対策のページが開きます。</p>
+<div class="card">
+<h2>iPhone（Safari）</h2>
+<ol>
+<li>画面下の「共有」ボタン（四角から上向きの矢印）を押す</li>
+<li>「ホーム画面に追加」を押す</li>
+<li>右上の「追加」を押す</li>
+</ol>
+</div>
+<div class="card">
+<h2>Android（Chrome）</h2>
+<ol>
+<li>右上の「︙」を押す</li>
+<li>「ホーム画面に追加」（または「アプリをインストール」）を押す</li>
+<li>「追加」を押す</li>
+</ol>
+</div>
+<a class="btn" id="open" href="#">本体のページを開く</a>
+<p class="note">※ 多摩大学のアカウント（@tama.ac.jp）でのログインが必要です。<br>※ ホーム画面のアイコンから開くと、すぐに本体のページへ移ります。</p>
+</div>
+<script>
+var APP='https://script.google.com/a/macros/tama.ac.jp/s/AKfycby6Cv68Gtdp6fkIRuLrFspEa5JRaduc9_Do1sSAoBYatxPiv9xvbIumLr8fO0fKFkY/exec';
+document.getElementById('open').href=APP;
+var standalone=false;
+try{standalone=(window.navigator.standalone===true)||window.matchMedia('(display-mode: standalone)').matches;}catch(e){}
+var force=/[?&]go\b/.test(location.search);
+if(standalone||force){
+  document.getElementById('guide').style.display='none';
+  document.getElementById('go').style.display='block';
+  location.replace(APP);
+}
+</script>
+</body>
+</html>
